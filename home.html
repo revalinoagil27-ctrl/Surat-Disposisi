@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMKN 2 Singosari - Disposisi Surat</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Header/Navbar */
+        .navbar {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 100;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #1e3c72;
+            font-size: 24px;
+        }
+
+        .school-name {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.7rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-masuk {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-masuk:hover {
+            background: white;
+            color: #1e3c72;
+        }
+
+        .btn-daftar {
+            background: white;
+            color: #1e3c72;
+        }
+
+        .btn-daftar:hover {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: calc(100vh - 90px);
+            background: linear-gradient(rgba(30, 60, 114, 0.7), rgba(42, 82, 152, 0.7)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23e8f0f7" width="1200" height="800"/><path fill="%23d4e4f0" d="M0 400 Q 300 300 600 400 T 1200 400 V 800 H 0 Z"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><rect fill="white" fill-opacity="0.1" width="800" height="600"/><path fill="white" fill-opacity="0.05" d="M400 100 L450 200 L550 200 L475 250 L500 350 L400 300 L300 350 L325 250 L250 200 L350 200 Z"/></svg>');
+            background-size: 200px;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            z-index: 10;
+            max-width: 900px;
+            padding: 2rem;
+        }
+
+        .hero-title {
+            font-size: 5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #1e3c72;
+            padding: 1rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255,255,255,0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 1rem 3rem;
+            font-size: 1.1rem;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* Building silhouette effect */
+        .building-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 40%;
+            background-image: url("c:\Users\Mamad\Downloads\WhatsApp Image 2025-11-15 at 12.49.35.jpg");
+            background-position: center;
+            pointer-events: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .school-name {
+                font-size: 1.2rem;
+            }
+
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content > * {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .hero-title {
+            animation-delay: 0.2s;
+        }
+
+        .hero-subtitle {
+            animation-delay: 0.4s;
+        }
+
+        .cta-buttons {
+            animation-delay: 0.6s;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo-section">
+            <div class="c:\Users\Mamad\Downloads\Logo_SMKN_2_Singosari (1).png">📋</div>
+            <h1 class="school-name">SMKN 2 SINGOSARI</h1>
+        </div>
+        <div class="nav-buttons">
+            <button class="btn btn-masuk" onclick="handleMasuk()">Masuk</button>
+            <button class="btn btn-daftar" onclick="handleDaftar()">Daftar</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="building-overlay"></div>
+        <div class="hero-content">
+            <h2 class="hero-title">DISPOSISI SURAT</h2>
+            <p class="hero-subtitle">Sistem Manajemen Surat Digital yang Efisien dan Terintegrasi</p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary" onclick="handleMulai()">Mulai Sekarang</button>
+                <button class="btn btn-secondary" onclick="handlePelajari()">Pelajari Lebih Lanjut</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function handleMasuk() {
+            alert('Halaman Login akan segera ditambahkan!');
+            // Nanti redirect ke halaman login
+            // window.location.href = 'login.html';
+        }
+
+        function handleDaftar() {
+            alert('Halaman Registrasi akan segera ditambahkan!');
+            // Nanti redirect ke halaman registrasi
+            // window.location.href = 'register.html';
+        }
+
+        function handleMulai() {
+            alert('Memulai sistem disposisi surat...');
+            // Redirect ke dashboard atau login
+        }
+
+        function handlePelajari() {
+            alert('Menampilkan informasi lebih lanjut...');
+            // Scroll ke section informasi atau buka halaman about
+        }
+    </script>
+</body>
+</html>
